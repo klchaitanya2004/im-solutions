@@ -1,0 +1,337 @@
+.section {
+    padding: 2rem 0; /* Reduced padding to help reduce the gap */
+    background: var(--color-bg-primary);
+    position: relative;
+    overflow: hidden;
+    min-height: auto;
+}
+
+@media (max-width: 768px) {
+    .section {
+        min-height: auto;
+        padding: 3rem 0;
+    }
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+    perspective: 1000px;
+    /* Essential for 3D transforms */
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.eyebrow {
+    font-size: var(--font-size-sm);
+    font-weight: 600;
+    color: var(--color-accent-primary);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.title {
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 600;
+    color: var(--color-text-primary);
+}
+
+.carouselContainer {
+    width: 100%;
+    max-width: 1400px; /* Wider than wrapper to fit arrows */
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+.carouselWrapper {
+    width: 100%;
+    max-width: 1200px;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    margin: 1rem 0;
+    perspective: 1000px;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cardWrapper {
+    position: absolute;
+    width: 500px; /* Base width */
+    max-width: 90vw;
+    display: flex;
+    justify-content: center;
+    will-change: transform, opacity, filter;
+}
+
+@media (max-width: 1024px) {
+    .carouselWrapper {
+        height: 450px;
+    }
+
+    .cardWrapper {
+        width: 420px;
+    }
+
+    .card {
+        aspect-ratio: 16/10;
+        border-radius: 0;
+    }
+
+    .blogTitle {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .carouselWrapper {
+        height: 400px;
+    }
+
+    .cardWrapper {
+        width: 380px;
+    }
+
+    .card {
+        aspect-ratio: 16/10;
+        border-radius: 0;
+        min-height: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .section {
+        padding: 2rem 0;
+    }
+
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    .header {
+        margin-bottom: 1.75rem;
+    }
+
+    .eyebrow {
+        font-size: 0.75rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.15em;
+    }
+
+    .title {
+        font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+        margin-bottom: 0.5rem;
+    }
+
+    .carouselWrapper {
+        height: 350px;
+    }
+
+    .cardWrapper {
+        width: 300px;
+    }
+
+    .card {
+        aspect-ratio: 1/1; /* Square for mobile to focus on center */
+        border-radius: 0;
+        min-height: auto;
+    }
+
+    .overlay {
+        padding: 1rem;
+    }
+
+    .blogTitle {
+        font-size: 0.95rem;
+        padding: 0.75rem;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .footer {
+        margin-top: 1.5rem;
+    }
+
+    .viewAllButton {
+        padding: 0.75rem 1.75rem;
+        font-size: 0.85rem;
+        border-width: 1.5px;
+    }
+}
+
+/* Card Styling - Image Only */
+.card {
+    position: relative;
+    aspect-ratio: 16/9;
+    background: #f0f0f0;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    /* No hover effects that interfere with scroll transform */
+    transform-style: preserve-3d;
+    cursor: pointer;
+    text-decoration: none;
+    display: block;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Overlay for potential title on hover if needed later, but keeping empty for now */
+/* Overlay Title */
+.overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.2) 50%, transparent 100%);
+    opacity: 1;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Push content to bottom */
+    align-items: center; /* Center title horizontally at the bottom per screenshot */
+    padding: 2.5rem 1.5rem;
+}
+
+.metaData {
+    position: absolute;
+    top: 1.25rem;
+    right: 1.25rem;
+    color: var(--color-accent-primary);
+    font-size: 0.7rem;
+    font-weight: 600;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.blogTitle {
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    margin: 0;
+    transition: all 0.3s ease;
+    text-align: center;
+    width: 100%;
+}
+
+.readingTime {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.65rem;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Hover effects for meta details */
+.card:hover .metaData {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.card:hover .blogTitle {
+    transform: translateY(-5px);
+}
+
+.footer {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.viewAllButton {
+    display: inline-block;
+    padding: 1rem 3rem;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: black;
+    background: transparent;
+    border: 2px solid var(--color-accent-primary);
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.viewAllButton:hover {
+    background: var(--color-accent-primary);
+    box-shadow: 0 0 30px rgba(255, 0, 51, 0.4);
+    transform: translateY(-2px);
+}
+
+.navButton {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent; /* Removed background */
+    border: none; /* Removed border */
+    color: var(--color-accent-primary); /* Set to theme red */
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem; /* Increased size for standalone look */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 100;
+    padding: 0;
+}
+
+.navButton:hover {
+    color: black; /* Subtle interaction change */
+    transform: translateY(-50%) scale(1.1);
+}
+
+.prevButton {
+    left: 20px;
+}
+
+.nextButton {
+    right: 20px;
+}
+
+@media (max-width: 768px) {
+    .navButton {
+        display: none; /* Hide arrows on mobile for cleaner look */
+    }
+    
+    .carouselContainer {
+        gap: 0;
+    }
+
+    .carouselWrapper {
+        height: 380px;
+    }
+
+    .cardWrapper {
+        width: 320px;
+    }
+}
